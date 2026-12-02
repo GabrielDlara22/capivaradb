@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CapivaraDB — um banco de dados SQL feito do zero</title>
+  <meta name="description" content="Banco de dados SQL escrito do zero em JavaScript: parser, árvore B+, otimizador de consultas, índices e transações. Testado contra o SQLite." />
+  <meta name="theme-color" content="#0f1412" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/ui/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="34" height="34" />
+      <div><strong>CapivaraDB</strong><small>banco de dados SQL feito do zero · árvore B+ · otimizador · transações</small></div>
+    </div>
+    <div class="top-actions">
+      <select id="examples" aria-label="Exemplos"><option value="">📚 Exemplos…</option></select>
+      <button class="btn ghost" id="reset" title="Recriar os dados de exemplo">↺ Recarregar dados</button>
+      <button class="btn run" id="run">▶ Executar <kbd>Ctrl ↵</kbd></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="schema" id="schema" aria-label="Esquema do banco"></aside>
+
+    <main class="workspace">
+      <section class="editor-card">
+        <div class="editor" id="editor">
+          <div class="gutter" id="gutter" aria-hidden="true"></div>
+          <div class="code">
+            <pre id="highlight" aria-hidden="true"></pre>
+            <textarea id="sql" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Editor SQL"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-card">
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="result">📋 Resultado</button>
+          <button class="tab" data-tab="plan">🌳 Plano de execução</button>
+          <button class="tab" data-tab="bench">⚡ Benchmark de índice</button>
+          <span class="status" id="status"></span>
+        </nav>
+
+        <div class="tab-body" data-body="result">
+          <div id="messages" class="messages"></div>
+          <div id="grid" class="grid-wrap"></div>
+        </div>
+
+        <div class="tab-body" data-body="plan" hidden>
+          <p class="muted small">Como o otimizador decidiu executar a última consulta. Cada caixa é um operador; os dados sobem das folhas até o topo.</p>
+          <div id="plan" class="plan"></div>
+        </div>
+
+        <div class="tab-body" data-body="bench" hidden>
+          <p class="muted small">Executa a mesma consulta <b>sem</b> e <b>com</b> um índice na coluna escolhida e compara o tempo e as linhas lidas.</p>
+          <div class="bench-form">
+            <label>Tabela <select id="bench-table"></select></label>
+            <label>Coluna <select id="bench-col"></select></label>
+            <label>Valor <input id="bench-value" value="4242" /></label>
+            <button class="btn run" id="bench-run">⚡ Comparar</button>
+          </div>
+          <div id="bench-out" class="bench-out"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="src/ui/main.js"></script>
+</body>
+</html>
